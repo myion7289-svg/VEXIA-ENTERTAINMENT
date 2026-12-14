@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vexia Enterprises — Future Tech & Digital</title>
+  <style>
+    :root {
+      --bg-dark: #050914;
+      --bg-card: rgba(15, 23, 42, 0.65);
+      --border-glow: rgba(0, 194, 255, 0.25);
+      --cyan: #00C2FF;
+      --blue: #1E56D1;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      /* Pola grid futuristik tipis + cahaya latar */
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 194, 255, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(30, 86, 209, 0.18), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* === NAVBAR === */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 9, 20, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    nav {
+      display: none;
+      flex-direction: column;
+      background: rgba(9, 15, 32, 0.96);
+      border-bottom: 1px solid var(--border-glow);
+      padding: 16px 20px;
+      gap: 14px;
+    }
+
+    nav.open {
+      display: flex;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    /* === KONTEN UTAMA === */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* === HERO SECTION === */
+    .hero {
+      text-align: center;
+      padding: 64px 0 48px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0, 194, 255, 0.1);
+      border: 1px solid rgba(0, 194, 255, 0.35);
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 7vw, 48px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #FFFFFF 20%, #00C2FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #FFFFFF;
+      box-shadow: 0 0 22px rgba(0, 194, 255, 0.35);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* === SECTION JUDUL === */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--cyan), var(--blue));
+    }
+
+    /* === KARTU FITUR / LAYANAN === */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(0, 194, 255, 0.12);
+      border: 1px solid rgba(0, 194, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: #FFFFFF;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* === KOTAK TAUTAN RESMI === */
+    .portal-box {
+      margin: 24px 0 40px;
+      padding: 24px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(30, 86, 209, 0.22), rgba(0, 194, 255, 0.1));
+      border: 1px solid rgba(0, 194, 255, 0.4);
+      box-shadow: 0 0 30px rgba(0, 194, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .portal-box span {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .portal-box h2 {
+      font-size: 20px;
+      margin-top: 4px;
+    }
+
+    /* === FOOTER === */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* === TAMPILAN LAYAR LEBAR (TABLET / LAPTOP) === */
+    @media (min-width: 720px) {
+      .menu-btn {
+        display: none;
+      }
+      nav {
+        display: flex;
+        flex-direction: row;
+        background: transparent;
+        border: none;
+        padding: 0;
+        gap: 24px;
+      }
+      .header-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .nav-container {
+        padding: 0;
+        margin: 0;
+      }
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .portal-box {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BAGIAN ATAS / NAVBAR -->
+  <header>
+    <div class="header-inner">
+      <div class="nav-container">
+        <!-- LOGO VEXIA VERSI DARK MODE -->
+        <a href="#" aria-label="Vexia Enterprises">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 55" width="170" height="38">
+            <g transform="translate(2, 3)">
+              <path d="M0,4 L16,4 L27,25 L11,25 Z" fill="#1E3A8A" />
+              <path d="M11,25 L27,25 L36,44 L20,44 Z" fill="#0F295C" />
+              <path d="M16,4 L32,4 L22,25 L11,25 Z" fill="#2563EB" />
+              <path d="M32,4 L47,4 L27,44 L20,44 Z" fill="#00C2FF" />
+              <polygon points="16,4 22.5,16 29,4" fill="#38BDF8" />
+              <polygon points="20,44 27,25 36,44" fill="#1D4ED8" />
+            </g>
+            <text x="62" y="29" font-family="-apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="800" font-size="23" fill="#FFFFFF" letter-spacing="1.5">VEXIA</text>
+            <text x="63" y="42" font-family="-apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="600" font-size="8.5" fill="#7DD3FC" letter-spacing="3.5">ENTERPRISES</text>
+          </svg>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Buka Menu">☰</button>
+      </div>
+
+      <nav id="navMenu">
+        <a href="#beranda">Beranda</a>
+        <a href="#ekosistem">Ekosistem</a>
+        <a href="#tentang">Tentang</a>
+        <a href="https://vexia.com" target="_blank">Portal Resmi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- BAGIAN PEMBUKA (HERO) -->
+    <section class="hero" id="beranda">
+      <div class="badge">Next-Gen Digital Ecosystem</div>
+      <h1>Membangun Masa Depan Teknologi &amp; Kreativitas</h1>
+      <p>
+        Vexia Enterprises menghadirkan inovasi perangkat lunak, infrastruktur digital, dan karya kreatif yang terhubung dalam satu ekosistem modern.
+      </p>
+      <div class="cta-group">
+        <a href="#ekosistem" class="btn btn-primary">Jelajahi Ekosistem</a>
+        <a href="https://vexia.com" target="_blank" class="btn btn-outline">Kunjungi vexia.com ↗</a>
+      </div>
+    </section>
+
+    <!-- KARTU LAYANAN / DIVISI -->
+    <section id="ekosistem">
+      <h2 class="section-title">Fokus &amp; Inovasi Kami</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="icon-box">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3>Pengembangan Sistem</h3>
+          <p>Merancang aplikasi, otomasi, dan perangkat lunak yang cepat, stabil, serta siap dikembangkan.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <h3>Desain &amp; Media Digital</h3>
+          <p>Identitas visual modern, antarmuka pengguna futuristik, dan pengalaman hiburan interaktif.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>Infrastruktur &amp; Jaringan</h3>
+          <p>Pengelolaan server komunitas dan layanan berbasis cloud yang aman dengan performa tinggi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN TENTANG -->
+    <section id="tentang">
+      <h2 class="section-title">Tentang Vexia</h2>
+      <div class="card">
+        <h3>Visi Terintegrasi</h3>
+        <p>
+          Kami memadukan rekayasa teknologi, desain visual, dan pengembangan komunitas dalam satu wadah independen untuk menciptakan produk digital yang relevan dengan era masa depan.
+        </p>
+      </div>
+    </section>
+
+    <!-- KOTAK TAUTAN WEBSITE -->
+    <div class="portal-box">
+      <div>
+        <span>Akses Langsung</span>
+        <h2>https://vexia.com</h2>
+      </div>
+      <a href="https://vexia.com" target="_blank" class="btn btn-primary">Buka Situs Resmi →</a>
+    </div>
+  </main>
+
+  <!-- BAGIAN BAWAH / FOOTER -->
+  <footer>
+    <p>&copy; 2026 Vexia Enterprises. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#beranda">Beranda</a>
+      <a href="#ekosistem">Ekosistem</a>
+      <a href="#tentang">Tentang</a>
+    </div>
+  </footer>
+
+  <!-- SKRIP SEDERHANA UNTUK TOMBOL MENU HP -->
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    menuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+      menuBtn.textContent = navMenu.classList.contains('open') ? '✕' : '☰';
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuBtn.textContent = '☰';
+      });
+    });
+  </script>
+
+</body>
+</html>
